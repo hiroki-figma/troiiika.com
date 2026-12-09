@@ -1,7 +1,8 @@
-import Image from 'next/image'
 import type { Metadata } from 'next'
 import { getHomepageLinks } from '@/lib/homepage-links'
+import { getHomepagePortrait } from '@/lib/homepage-portrait'
 import { HomepageArtwork } from './homepage-artwork'
+import { HomepagePortraitImage } from './homepage-portrait-image'
 
 export const metadata: Metadata = {
   title: 'Troiiika',
@@ -28,7 +29,7 @@ function ProfileLink({
 }
 
 export default async function HomePage() {
-  const links = await getHomepageLinks()
+  const [links, portrait] = await Promise.all([getHomepageLinks(), getHomepagePortrait()])
 
   return (
     <div className="min-h-screen bg-[#faf8f3] text-[#221811]">
@@ -48,9 +49,11 @@ export default async function HomePage() {
             and <ProfileLink icon="github" value={links.github} />.
           </p>
         )}
-        <div className="p-me">
-          <Image src="/assets/img/me.jpg" width={512} height={512} unoptimized className="p-me-image" alt="Hiroki Tani" />
-        </div>
+        {portrait && (
+          <div className="p-me">
+            <HomepagePortraitImage key={portrait.url} {...portrait} />
+          </div>
+        )}
       </main>
       <HomepageArtwork />
     </div>

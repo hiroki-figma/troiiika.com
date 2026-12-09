@@ -184,9 +184,11 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en' | 'en'[];
   globals: {
     'homepage-links': HomepageLink;
+    'homepage-portrait': HomepagePortrait;
   };
   globalsSelect: {
     'homepage-links': HomepageLinksSelect<false> | HomepageLinksSelect<true>;
+    'homepage-portrait': HomepagePortraitSelect<false> | HomepagePortraitSelect<true>;
   };
   locale: 'en';
   widgets: {
@@ -606,6 +608,27 @@ export interface HomepageLink {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-portrait".
+ */
+export interface HomepagePortrait {
+  id: string;
+  /**
+   * Choose or upload a photo for the bottom-right corner of the homepage. A square photo works best. The homepage keeps the existing grayscale treatment and mask.
+   */
+  portrait?: (string | null) | Media;
+  createdBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage-links_select".
  */
 export interface HomepageLinksSelect<T extends boolean = true> {
@@ -633,6 +656,18 @@ export interface HomepageLinksSelect<T extends boolean = true> {
         label?: T;
         url?: T;
       };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-portrait_select".
+ */
+export interface HomepagePortraitSelect<T extends boolean = true> {
+  portrait?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

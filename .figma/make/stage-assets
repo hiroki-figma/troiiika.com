@@ -1,8 +1,0 @@
-#!/usr/bin/env sh
-set -eu
-
-output=$1
-mkdir -p "$output/assets/img"
-# The original portrait only exists in the checked-in site snapshot.
-cp _site/assets/img/me.jpg "$output/assets/img/me.jpg"
-cp og-image_v1.png "$output/og-image_v1.png"

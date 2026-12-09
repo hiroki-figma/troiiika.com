@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 
-exec yarn install --frozen-lockfile --non-interactive --production=false
+pnpm install --no-frozen-lockfile

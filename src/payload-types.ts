@@ -182,8 +182,12 @@ export interface Config {
     defaultIDType: string;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en' | 'en'[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'homepage-links': HomepageLink;
+  };
+  globalsSelect: {
+    'homepage-links': HomepageLinksSelect<false> | HomepageLinksSelect<true>;
+  };
   locale: 'en';
   widgets: {
     welcome: WelcomeWidget;
@@ -566,6 +570,74 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-links".
+ */
+export interface HomepageLink {
+  id: string;
+  linkedin: {
+    label: string;
+    url: string;
+  };
+  twitter: {
+    label: string;
+    url: string;
+  };
+  figma: {
+    label: string;
+    url: string;
+  };
+  github: {
+    label: string;
+    url: string;
+  };
+  createdBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: string | Admin;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-links_select".
+ */
+export interface HomepageLinksSelect<T extends boolean = true> {
+  linkedin?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  twitter?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  figma?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  github?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

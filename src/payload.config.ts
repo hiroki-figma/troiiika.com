@@ -7,6 +7,7 @@ import { Admins } from './collections/Admins'
 import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
+import { HomepageLinks } from './globals/HomepageLinks'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -31,6 +32,7 @@ export default buildFigmaConfig({
     supportedLanguages: { 'en': adminLanguage },
   },
   collections: [Admins, Media, Folders, Tags],
+  globals: [HomepageLinks],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

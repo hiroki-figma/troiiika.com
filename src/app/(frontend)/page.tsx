@@ -1,59 +1,58 @@
-// This starter uses client state for its pointer effect. When replacing it,
-// remove 'use client' unless the new page needs browser APIs, event handlers,
-// or React client hooks.
-'use client'
+import Image from 'next/image'
+import type { Metadata } from 'next'
+import { getHomepageLinks } from '@/lib/homepage-links'
+import { HomepageArtwork } from './homepage-artwork'
 
-import { useState, type CSSProperties, type PointerEvent } from 'react'
+export const metadata: Metadata = {
+  title: 'Troiiika',
+  description: 'Troiiika',
+  icons: { icon: '/assets/img/favicon.svg' },
+  openGraph: { title: 'Troiiika', description: 'Troiiika', images: ['/og-image_v1.png'] },
+}
 
-export default function HomePage() {
-  const [hovering, setHovering] = useState(false)
-  const [cursor, setCursor] = useState({ x: 0, y: 0 })
-
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    setCursor({ x: event.clientX - rect.left, y: event.clientY - rect.top })
-  }
-
-  // The hover layer is the same dot grid scaled up, revealed only within a soft
-  // circle that follows the cursor — so dots appear to bloom under the pointer.
-  const mask = `radial-gradient(circle at ${cursor.x}px ${cursor.y}px, #000 72px, transparent 120px)`
-
-  const container: CSSProperties = {
-    position: 'relative',
-    width: '100%',
-    minHeight: '100vh',
-    overflow: 'hidden',
-    backgroundColor: '#f8fbff',
-  }
-  const dots: CSSProperties = {
-    position: 'absolute',
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(circle at center, rgba(157, 200, 255, 0.52) 1.2px, transparent 1.4px)',
-    backgroundPosition: 'center',
-    backgroundSize: '18px 18px',
-  }
-  const dotsHover: CSSProperties = {
-    position: 'absolute',
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(circle at center, rgba(157, 200, 255, 0.52) 2.16px, transparent 2.36px)',
-    backgroundPosition: 'center',
-    backgroundSize: '18px 18px',
-    opacity: hovering ? 1 : 0,
-    maskImage: mask,
-    WebkitMaskImage: mask,
-  }
+function ProfileLink({
+  icon,
+  value,
+}: {
+  icon: 'linkedin' | 'twitter' | 'figma' | 'github'
+  value?: { label?: string | null; url?: string | null } | null
+}) {
+  if (!value?.label || !value.url) return <>{value?.label}</>
 
   return (
-    <main
-      style={container}
-      onPointerEnter={() => setHovering(true)}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => setHovering(false)}
-    >
-      <div style={dots} />
-      <div style={dotsHover} />
-    </main>
+    <a className={`p-lead-link -${icon} focus-visible:outline-2 focus-visible:outline-offset-4`} href={value.url}>
+      <svg width="32" height="32" className="c-icon" aria-hidden="true"><use href={`#${icon}`} /></svg>
+      {value.label}
+    </a>
+  )
+}
+
+export default async function HomePage() {
+  const links = await getHomepageLinks()
+
+  return (
+    <div className="min-h-screen bg-[#faf8f3] text-[#221811]">
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" />
+      <link rel="stylesheet" precedence="default" href="/assets/css/style.css" />
+      <main className="p-cover">
+        <h1 className="p-title">
+          <svg width="92" height="92" viewBox="0 0 256 256" className="p-title-logo inline-block fill-current" aria-hidden="true"><use href="#troiiika" /></svg>
+          <span className="p-title-name">Troiiika</span>
+        </h1>
+        {(links.linkedin?.label || links.twitter?.label || links.figma?.label || links.github?.label) && (
+          <p className="p-lead">
+            I’m <ProfileLink icon="linkedin" value={links.linkedin} /> <br />
+            a.k.a <ProfileLink icon="twitter" value={links.twitter} />.<br />
+            Designing with <ProfileLink icon="figma" value={links.figma} /> <br />
+            and <ProfileLink icon="github" value={links.github} />.
+          </p>
+        )}
+        <div className="p-me">
+          <Image src="/assets/img/me.jpg" width={512} height={512} unoptimized className="p-me-image" alt="Hiroki Tani" />
+        </div>
+      </main>
+      <HomepageArtwork />
+    </div>
   )
 }

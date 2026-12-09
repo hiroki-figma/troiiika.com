@@ -1,3 +1,0 @@
-# troiiika
-
-Three ~horses~ unicorns.

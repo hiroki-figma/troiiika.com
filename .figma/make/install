@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -eu
+
+exec yarn install --frozen-lockfile --non-interactive --production=false

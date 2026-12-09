@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+output=dist/deploy
+npm run build -- --formats=md,njk --output="$output"
+.figma/make/stage-assets "$output"
+[[ -f "$output/index.html" ]] || {
+  echo "Expected the Eleventy homepage at $output/index.html" >&2
+  exit 1
+}
+figma make deploy --build-dir "$output"

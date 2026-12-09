@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+.figma/make/stage-assets dist/live
+exec ./node_modules/.bin/eleventy --formats=md,njk --output=dist/live --serve --port="$PORT"

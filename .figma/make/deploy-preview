@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+output=dist/deploy-preview
+npm run build -- --formats=md,njk --output="$output"
+.figma/make/stage-assets "$output"
+test -f "$output/index.html"
+figma make deploy-preview --build-dir "$output"
